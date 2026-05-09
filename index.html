@@ -6,410 +6,163 @@
 <title>Elite Reliability Car Guide — Phoenix, AZ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
 <style>
-:root{
-  --bg:#0d0f14;
-  --surface:#161920;
-  --surface2:#1e2330;
-  --border:#ffffff0f;
-  --border2:#ffffff1a;
-  --text:#f0f2f7;
-  --muted:#8b92a8;
-  --accent:#f5c542;
-  --green:#4ade80;
-  --amber:#fb923c;
-  --red:#f87171;
-  --blue:#60a5fa;
-  --radius:14px;
-  --radius-sm:8px;
-}
+:root{--bg:#0d0f14;--surface:#161920;--surface2:#1e2330;--border:#ffffff0f;--border2:#ffffff18;--text:#f0f2f7;--muted:#7a8199;--accent:#f5c542;--green:#4ade80;--amber:#fb923c;--red:#f87171;--radius:14px;--radius-sm:8px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
-
-/* ── header ── */
 .site-header{padding:2.5rem 2rem 1.5rem;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
-.site-header::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,#f5c54222 0%,transparent 70%);pointer-events:none}
+.site-header::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:700px;height:350px;background:radial-gradient(ellipse,#f5c54218 0%,transparent 70%);pointer-events:none}
+.gas-pill{display:inline-flex;align-items:center;gap:.4rem;background:var(--surface2);border:1px solid #f5c54230;border-radius:99px;padding:.35rem 1rem;font-size:.78rem;color:var(--accent);font-weight:500;margin-bottom:.8rem}
 .site-header h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:800;letter-spacing:-0.03em;color:#fff;margin-bottom:.4rem}
 .site-header h1 span{color:var(--accent)}
-.site-header p{color:var(--muted);font-size:.95rem;max-width:540px;margin:0 auto 1.2rem}
-.gas-pill{display:inline-flex;align-items:center;gap:.4rem;background:var(--surface2);border:1px solid var(--border2);border-radius:99px;padding:.35rem .9rem;font-size:.8rem;color:var(--accent);font-weight:500;margin-bottom:.5rem}
-
-/* ── lang toggle ── */
-.lang-bar{display:flex;justify-content:center;gap:.5rem;margin-bottom:0;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+.site-header p{color:var(--muted);font-size:.9rem;max-width:560px;margin:0 auto}
+.lang-bar{display:flex;justify-content:center;gap:.5rem;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
 .lang-btn{background:transparent;border:1px solid var(--border2);border-radius:99px;padding:.3rem .9rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s}
 .lang-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
-
-/* ── filter bar ── */
-.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;padding:1.2rem 2rem;border-bottom:1px solid var(--border);justify-content:center}
-.filter-btn{background:transparent;border:1px solid var(--border2);border-radius:99px;padding:.35rem 1rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s}
-.filter-btn:hover{border-color:var(--border2);color:var(--text)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.stat-block{padding:1.2rem 1rem;text-align:center;border-right:1px solid var(--border)}
+.stat-block:last-child{border-right:none}
+.stat-block .val{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:700;color:#fff}
+.stat-block .lbl{font-size:.7rem;color:var(--muted);margin-top:.15rem;text-transform:uppercase;letter-spacing:.06em}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem 1.5rem;border-bottom:1px solid var(--border);justify-content:center}
+.filter-btn{background:transparent;border:1px solid var(--border2);border-radius:99px;padding:.35rem 1rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s}
 .filter-btn.active{background:var(--surface2);border-color:var(--border2);color:var(--text)}
-.filter-btn.active[data-type="sedan"]{border-color:#60a5fa;color:#60a5fa}
-.filter-btn.active[data-type="suv"]{border-color:#4ade80;color:#4ade80}
-.filter-btn.active[data-type="truck"]{border-color:#fb923c;color:#fb923c}
-.filter-btn.active[data-type="minivan"]{border-color:#c084fc;color:#c084fc}
-.filter-btn.active[data-type="luxury"]{border-color:#f5c542;color:#f5c542}
-
-/* ── stats row ── */
-.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stat-block{background:var(--bg);padding:1.2rem 1.5rem;text-align:center}
-.stat-block .val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;color:#fff}
-.stat-block .lbl{font-size:.75rem;color:var(--muted);margin-top:.2rem;text-transform:uppercase;letter-spacing:.06em}
-
-/* ── grid ── */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);padding:1px}
-.grid-wrap{border-top:1px solid var(--border)}
-
-/* ── card ── */
-.card{background:var(--surface);transition:background .2s;display:flex;flex-direction:column}
+.filter-btn.active[data-type="sedan"]{border-color:#60a5fa55;color:#93c5fd}
+.filter-btn.active[data-type="suv"]{border-color:#4ade8055;color:#86efac}
+.filter-btn.active[data-type="minivan"]{border-color:#c084fc55;color:#d8b4fe}
+.filter-btn.active[data-type="luxury"]{border-color:#f5c54255;color:#fde68a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border)}
+.card{background:var(--surface);display:flex;flex-direction:column;transition:background .2s}
 .card:hover{background:var(--surface2)}
 .card.hidden{display:none}
-.car-img-wrap{position:relative;height:180px;overflow:hidden;background:#0a0c10}
-.car-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.85) saturate(.9);transition:filter .3s,transform .4s}
-.card:hover .car-img-wrap img{filter:brightness(.95) saturate(1.05);transform:scale(1.03)}
-.car-img-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,var(--surface))}
-.type-badge{position:absolute;top:10px;left:12px;font-size:.68rem;font-weight:600;padding:.25rem .65rem;border-radius:99px;text-transform:uppercase;letter-spacing:.05em;backdrop-filter:blur(6px)}
-.badge-sedan{background:#60a5fa22;color:#93c5fd;border:1px solid #60a5fa44}
-.badge-suv{background:#4ade8022;color:#86efac;border:1px solid #4ade8044}
-.badge-truck{background:#fb923c22;color:#fdba74;border:1px solid #fb923c44}
-.badge-minivan{background:#c084fc22;color:#d8b4fe;border:1px solid #c084fc44}
-.badge-luxury{background:#f5c54222;color:#fde68a;border:1px solid #f5c54244}
-.mpg-badge{position:absolute;top:10px;right:12px;font-size:.7rem;font-weight:600;padding:.25rem .65rem;border-radius:99px;backdrop-filter:blur(6px);background:#0d0f1499;border:1px solid var(--border2);color:var(--muted)}
-
-.card-body{padding:1.1rem 1.2rem 0;flex:1}
-.car-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.15rem}
-.car-sub{font-size:.78rem;color:var(--muted);margin-bottom:.9rem}
-
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:.9rem}
-.metric{background:#ffffff07;border-radius:var(--radius-sm);padding:.55rem .65rem}
-.metric-lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
-.metric-val{font-size:.95rem;font-weight:500;color:#fff}
+.car-visual{display:none}
+.car-visual svg{width:100%;height:100%}
+.type-badge{position:absolute;top:10px;left:12px;font-size:.65rem;font-weight:600;padding:.22rem .6rem;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.badge-sedan{background:#60a5fa18;color:#93c5fd;border:1px solid #60a5fa35}
+.badge-suv{background:#4ade8018;color:#86efac;border:1px solid #4ade8035}
+.badge-minivan{background:#c084fc18;color:#d8b4fe;border:1px solid #c084fc35}
+.badge-luxury{background:#f5c54218;color:#fde68a;border:1px solid #f5c54235}
+.badge-jeep{background:#22c55e18;color:#86efac;border:1px solid #22c55e35}
+.badge-classic{background:#f9731618;color:#fdba74;border:1px solid #f9731635}
+.mpg-pill{position:absolute;top:10px;right:12px;font-size:.68rem;font-weight:500;padding:.22rem .6rem;border-radius:99px;background:#0d0f1488;border:1px solid var(--border2);color:var(--muted)}
+.card-body{padding:1rem 1.1rem .5rem;flex:1}
+.car-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fff}
+.car-sub{font-size:.75rem;color:var(--muted);margin-bottom:.8rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:.75rem}
+.metric{background:#ffffff06;border-radius:6px;padding:.5rem .6rem;border:1px solid var(--border)}
+.metric-lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.15rem}
+.metric-val{font-size:.9rem;font-weight:500;color:#fff}
 .metric-val.green{color:var(--green)}
 .metric-val.amber{color:var(--amber)}
 .metric-val.red{color:var(--red)}
-
-.fuel-bar{margin-bottom:.9rem}
-.fuel-bar-header{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:.35rem}
-.fuel-track{height:4px;background:#ffffff0d;border-radius:99px;overflow:hidden}
+.fuel-bar{margin-bottom:.8rem}
+.fuel-hdr{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-bottom:.3rem}
+.fuel-track{height:3px;background:#ffffff0a;border-radius:99px;overflow:hidden}
 .fuel-fill{height:100%;border-radius:99px}
-
-.year-section{margin-bottom:.6rem}
-.year-row{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.35rem}
-.year-lbl{font-size:.7rem;color:var(--muted);white-space:nowrap;padding-top:.15rem;min-width:60px}
-.pills{display:flex;flex-wrap:wrap;gap:4px}
-.pill{font-size:.65rem;font-weight:500;padding:.18rem .5rem;border-radius:99px}
-.pill-best{background:#4ade8015;color:#4ade80;border:1px solid #4ade8030}
-.pill-avoid{background:#f8717115;color:#f87171;border:1px solid #f8717130}
-
-.watch-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:none;border-top:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.75rem 1.2rem;cursor:pointer;transition:color .15s;margin-top:auto}
+.years{margin-bottom:.3rem}
+.yr{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.3rem}
+.yr-lbl{font-size:.67rem;color:var(--muted);min-width:52px;padding-top:.1rem}
+.pills{display:flex;flex-wrap:wrap;gap:3px}
+.pill{font-size:.62rem;font-weight:500;padding:.15rem .45rem;border-radius:99px}
+.pill-best{background:#4ade8012;color:#4ade80;border:1px solid #4ade8030}
+.pill-avoid{background:#f8717112;color:#f87171;border:1px solid #f8717130}
+.watch-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:none;border-top:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.75rem;padding:.7rem 1.1rem;cursor:pointer;transition:color .15s;margin-top:auto}
 .watch-btn:hover{color:var(--text)}
 .watch-btn svg{transition:transform .2s;flex-shrink:0}
 .watch-btn.open svg{transform:rotate(180deg)}
-.watch-list{display:none;padding:.75rem 1.2rem;border-top:1px solid var(--border);background:#ffffff04}
+.watch-list{display:none;padding:.7rem 1.1rem;border-top:1px solid var(--border);background:#ffffff03}
 .watch-list.open{display:block}
-.watch-item{font-size:.78rem;color:var(--muted);padding:.3rem 0 .3rem .75rem;border-left:2px solid #ffffff15;margin-bottom:.3rem;line-height:1.5}
-
-/* ── footer ── */
-footer{text-align:center;padding:2rem;font-size:.75rem;color:var(--muted);border-top:1px solid var(--border)}
-footer a{color:var(--muted);text-decoration:underline}
-
-@media(max-width:600px){
-  .site-header{padding:1.5rem 1rem 1rem}
-  .filter-bar{padding:.75rem 1rem}
-  .grid{grid-template-columns:1fr}
-}
+.watch-item{font-size:.75rem;color:var(--muted);padding:.28rem 0 .28rem .65rem;border-left:2px solid #ffffff12;margin-bottom:.25rem;line-height:1.5}
+footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--muted);border-top:1px solid var(--border)}
+@media(max-width:600px){.stats-row{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header class="site-header">
-  <div class="gas-pill">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22V12h6v10"/></svg>
-    <span id="gas-pill-text">Phoenix, AZ — $4.80/gal (May 2026)</span>
-  </div>
+  <div class="gas-pill">⛽ <span id="gas-pill-text">Phoenix, AZ — $4.80/gal (May 2026)</span></div>
   <h1 id="main-title">Elite <span>Reliability</span> Car Guide</h1>
-  <p id="main-sub">The only cars with a documented track record of 200,000–300,000+ miles. No half-reliable cars. Gas costs calculated for Phoenix, AZ.</p>
+  <p id="main-sub">The only cars with a documented track record of 200,000–300,000+ miles. No half-reliable cars. Gas costs at Phoenix, AZ prices.</p>
 </header>
-
 <div class="lang-bar">
   <button class="lang-btn active" onclick="setLang('en',this)">🇺🇸 English</button>
   <button class="lang-btn" onclick="setLang('pt',this)">🇧🇷 Português</button>
 </div>
-
 <div class="stats-row">
   <div class="stat-block"><div class="val">9</div><div class="lbl" id="stat1">Elite vehicles</div></div>
-  <div class="stat-block"><div class="val">$4.80</div><div class="lbl" id="stat2">Phoenix gas / gallon</div></div>
+  <div class="stat-block"><div class="val">$4.80</div><div class="lbl" id="stat2">Gas / gallon Phoenix</div></div>
   <div class="stat-block"><div class="val">300k+</div><div class="lbl" id="stat3">Miles possible</div></div>
-  <div class="stat-block"><div class="val">~$400</div><div class="lbl" id="stat4">Avg maintenance / year</div></div>
+  <div class="stat-block"><div class="val">~$420</div><div class="lbl" id="stat4">Avg maintenance / year</div></div>
 </div>
-
 <div class="filter-bar">
   <button class="filter-btn active" data-type="all" onclick="filterCards('all',this)" id="f-all">All</button>
   <button class="filter-btn" data-type="sedan" onclick="filterCards('sedan',this)" id="f-sedan">Sedans</button>
   <button class="filter-btn" data-type="suv" onclick="filterCards('suv',this)" id="f-suv">SUVs</button>
-  <button class="filter-btn" data-type="truck" onclick="filterCards('truck',this)" id="f-truck">Trucks</button>
   <button class="filter-btn" data-type="minivan" onclick="filterCards('minivan',this)" id="f-minivan">Minivans</button>
   <button class="filter-btn" data-type="luxury" onclick="filterCards('luxury',this)" id="f-luxury">Luxury</button>
+  <button class="filter-btn" data-type="jeep" onclick="filterCards('jeep',this)" id="f-jeep">Jeep</button>
+  <button class="filter-btn" data-type="classic" onclick="filterCards('classic',this)" id="f-classic">🇧🇷 Clássico</button>
 </div>
-
-<div class="grid-wrap">
-  <div class="grid" id="cardGrid"></div>
-</div>
-
-<footer>
-  <p id="footer-text">Car images via <a href="https://commons.wikimedia.org" target="_blank">Wikimedia Commons</a> (CC BY-SA). Gas price source: AAA Arizona / BLS, May 2026. Reliability data: RepairPal, CarComplaints, Consumer Reports, J.D. Power.</p>
-</footer>
-
+<div class="grid" id="cardGrid"></div>
+<footer><p id="footer-text">Reliability: RepairPal, CarComplaints, Consumer Reports, J.D. Power. Gas: AAA Arizona / BLS, May 2026. Built with ❤️ for Phoenix car buyers.</p></footer>
 <script>
-const GAS = 4.80;
-let currentLang = 'en';
-
-const i18n = {
-  en: {
-    mainTitle: 'Elite <span>Reliability</span> Car Guide',
-    mainSub: 'The only cars with a documented track record of 200,000–300,000+ miles. No half-reliable cars. Gas costs calculated for Phoenix, AZ.',
-    gasPill: 'Phoenix, AZ — $4.80/gal (May 2026)',
-    stat1:'Elite vehicles', stat2:'Phoenix gas / gallon', stat3:'Miles possible', stat4:'Avg maintenance / year',
-    fAll:'All', fSedan:'Sedans', fSuv:'SUVs', fTruck:'Trucks', fMinivan:'Minivans', fLuxury:'Luxury',
-    gasPer:'Gas / 100 mi', mpgLabel:'Avg MPG', maintLabel:'Maint/year', buyLabel:'Sweet spot',
-    bestLabel:'Best years', avoidLabel:'Avoid', watchBtn:'What to inspect before buying', watchClose:'Close',
-    footerText:'Car images via <a href="https://commons.wikimedia.org" target="_blank">Wikimedia Commons</a> (CC BY-SA). Gas price: AAA Arizona / BLS, May 2026. Reliability: RepairPal, CarComplaints, Consumer Reports, J.D. Power.',
-  },
-  pt: {
-    mainTitle: 'Guia de Carros com <span>Confiabilidade Elite</span>',
-    mainSub: 'Os únicos carros com histórico comprovado de 300.000–480.000+ km. Sem carros "mais ou menos" confiáveis. Custo de combustível calculado para Phoenix, AZ.',
-    gasPill: 'Phoenix, AZ — $4,80/galão (Maio 2026)',
-    stat1:'Veículos elite', stat2:'Gasolina Phoenix / galão', stat3:'Km possíveis', stat4:'Manutenção média / ano',
-    fAll:'Todos', fSedan:'Sedãs', fSuv:'SUVs', fTruck:'Picapes', fMinivan:'Minivans', fLuxury:'Luxo',
-    gasPer:'Combustível / 160 km', mpgLabel:'Média de KM/l', maintLabel:'Manutenção/ano', buyLabel:'Km ideal p/ compra',
-    bestLabel:'Melhores anos', avoidLabel:'Evitar', watchBtn:'O que inspecionar antes de comprar', watchClose:'Fechar',
-    footerText:'Imagens via <a href="https://commons.wikimedia.org" target="_blank">Wikimedia Commons</a> (CC BY-SA). Preço do gás: AAA Arizona / BLS, Maio 2026. Confiabilidade: RepairPal, CarComplaints, Consumer Reports, J.D. Power.',
-  }
+const GAS=4.80;let currentLang='en';
+const i18n={
+  en:{mainTitle:'Elite <span>Reliability</span> Car Guide',mainSub:'The only cars with a documented track record of 200,000–300,000+ miles. No half-reliable cars. Gas costs at Phoenix, AZ prices.',gasPill:'Phoenix, AZ — $4.80/gal (May 2026)',stat1:'Elite vehicles',stat2:'Gas / gallon Phoenix',stat3:'Miles possible',stat4:'Avg maintenance / year',fAll:'All',fSedan:'Sedans',fSuv:'SUVs',fMinivan:'Minivans',fLuxury:'Luxury',fJeep:'Jeep',fClassic:'🇧🇷 Classic',gasPer:'Gas / 100 mi',mpgLbl:'Avg MPG',maintLbl:'Maint/year',buyLbl:'Sweet spot',bestLbl:'Best years',avoidLbl:'Avoid',watchBtn:'Inspect before buying ↓',footer:'Reliability: RepairPal, CarComplaints, Consumer Reports, J.D. Power. Gas: AAA Arizona / BLS, May 2026. Built with ❤️ for Phoenix car buyers.'},
+  pt:{mainTitle:'Guia de Carros com <span>Confiabilidade Elite</span>',mainSub:'Os únicos carros com histórico comprovado de 300.000–480.000+ km. Sem carros mediocres. Custo de combustível calculado para Phoenix, AZ.',gasPill:'Phoenix, AZ — $4,80/galão (Maio 2026)',stat1:'Veículos elite',stat2:'Gasolina / galão Phoenix',stat3:'Km possíveis',stat4:'Manutenção média / ano',fAll:'Todos',fSedan:'Sedãs',fSuv:'SUVs',fMinivan:'Minivans',fLuxury:'Luxo',fJeep:'Jeep',fClassic:'🇧🇷 Clássico',gasPer:'Combustível / 160 km',mpgLbl:'Média km/l',maintLbl:'Manutenção/ano',buyLbl:'Km ideal',bestLbl:'Melhores anos',avoidLbl:'Evitar',watchBtn:'Inspecionar antes de comprar ↓',footer:'Confiabilidade: RepairPal, CarComplaints, Consumer Reports, J.D. Power. Gasolina: AAA Arizona / BLS, Maio 2026. Feito com ❤️ para compradores de carros em Phoenix.'}
 };
-
-const cars = [
-  {
-    name:'Honda Civic', type:'sedan',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/thirty/2012_Honda_Civic_EX_(facelift%2C_blue%2C_USDM)%2C_front_8.14.12.jpg/1280px-2012_Honda_Civic_EX_(facelift%2C_blue%2C_USDM)%2C_front_8.14.12.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/2006-2008_Honda_Civic_(MY06)_VTi-L_sedan_%282011-11-18%29.jpg/1280px-2006-2008_Honda_Civic_(MY06)_VTi-L_sedan_%282011-11-18%29.jpg',
-    mpg:34, maint:368,
-    sub_en:'Best: 1996–2000 / 2012–2015', sub_pt:'Melhores: 1996–2000 / 2012–2015',
-    buyMiles_en:'50k–120k miles', buyMiles_pt:'80k–193k km',
-    best_en:['1996–2000','2012–2015','2020–2021'], best_pt:['1996–2000','2012–2015','2020–2021'],
-    avoid_en:['2001–2003','2006–2009'], avoid_pt:['2001–2003','2006–2009'],
-    watch_en:['Check timing belt history — replace if unknown (~$150 parts)','Verify Takata airbag recall completed at nhtsa.gov','Test AC hard — compressor failure is very common','Prefer manual transmission on pre-2006 models (auto fails around 100k)','Engine block cracks on 2006–2008 1.8L — avoid unless confirmed fixed'],
-    watch_pt:['Verificar histórico da correia dentada — substituir se desconhecido (~$150 em peças)','Confirmar recall do airbag Takata em nhtsa.gov','Testar o ar-condicionado com intensidade — falha do compressor é muito comum','Preferir câmbio manual nos modelos pré-2006 (automático falha perto de 160k km)','Rachaduras no bloco do motor nos 2006–2008 1.8L — evitar a menos que confirmado que foi corrigido'],
-  },
-  {
-    name:'Toyota Corolla', type:'sedan',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/2019_Toyota_Corolla_sedan_%28facelift%2C_red%29%2C_front_8.15.19.jpg/1280px-2019_Toyota_Corolla_sedan_%28facelift%2C_red%29%2C_front_8.15.19.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/2009-2010_Toyota_Corolla_%28ZRE152R%29_Ascent_sedan_%282011-03-22%29.jpg/1280px-2009-2010_Toyota_Corolla_%28ZRE152R%29_Ascent_sedan_%282011-03-22%29.jpg',
-    mpg:33, maint:362,
-    sub_en:'Best: 2007–2008 / 2018–2022', sub_pt:'Melhores: 2007–2008 / 2018–2022',
-    buyMiles_en:'50k–130k miles', buyMiles_pt:'80k–209k km',
-    best_en:['2007–2008','2018–2022'], best_pt:['2007–2008','2018–2022'],
-    avoid_en:['2002–2003','2009–2010','2014'], avoid_pt:['2002–2003','2009–2010','2014'],
-    watch_en:['Check dipstick — milky oil means head gasket problem','Oil consumption on 1ZZ-FE (2003–2008): ask how often they top off','Dashboard cracking is common in AZ heat — press on it','Takata airbag recall: confirm done if pre-2014','Brake shimmy at highway speed is a common complaint'],
-    watch_pt:['Verificar vareta de óleo — óleo leitoso significa problema na junta do cabeçote','Consumo excessivo de óleo no motor 1ZZ-FE (2003–2008): perguntar com que frequência completam','Rachaduras no painel são comuns no calor do Arizona — pressionar para testar','Recall airbag Takata: confirmar se foi feito em modelos pré-2014','Shimmy nos freios em alta velocidade é reclamação frequente'],
-  },
-  {
-    name:'Toyota Camry', type:'sedan',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/2015_Toyota_Camry_%28ASV50R%29_Atara_SL_sedan_%282015-07-03%29_01.jpg/1280px-2015_Toyota_Camry_%28ASV50R%29_Atara_SL_sedan_%282015-07-03%29_01.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-09-17%29_01.jpg/1280px-2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-09-17%29_01.jpg',
-    mpg:30, maint:388,
-    sub_en:'Best: 1997–2001 / 2012–2017', sub_pt:'Melhores: 1997–2001 / 2012–2017',
-    buyMiles_en:'60k–130k miles', buyMiles_pt:'96k–209k km',
-    best_en:['1997–2001','2012–2015','2017–2021'], best_pt:['1997–2001','2012–2015','2017–2021'],
-    avoid_en:['2002–2003','2007–2009'], avoid_pt:['2002–2003','2007–2009'],
-    watch_en:['Stick to 4-cylinder — V6 burns oil and is harder to DIY','Press on dashboard — melting is epidemic in Phoenix heat on 2007–2011','Listen for transmission hesitation or clunking','Takata airbag recall: check VIN for pre-2016','Oil consumption on V6: ask owner specifically about this'],
-    watch_pt:['Optar pelo motor 4 cilindros — o V6 consome muito óleo e é mais difícil de fazer manutenção','Pressionar o painel — derretimento é epidêmico no calor de Phoenix nos modelos 2007–2011','Ouvir se há hesitação ou barulho na transmissão','Recall airbag Takata: verificar o número VIN nos pré-2016','Consumo de óleo no V6: perguntar diretamente ao proprietário'],
-  },
-  {
-    name:'Toyota 4Runner', type:'suv',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2006-2009_Toyota_4Runner_Sport_%28facelift%29%2C_front_8.22.12.jpg/1280px-2006-2009_Toyota_4Runner_Sport_%28facelift%29%2C_front_8.22.12.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/2010-2013_Toyota_4Runner_SR5_%28facelift%29%2C_front_10.7.12.jpg/1280px-2010-2013_Toyota_4Runner_SR5_%28facelift%29%2C_front_10.7.12.jpg',
-    mpg:17, maint:514,
-    sub_en:'Best: 2003–2009 (4.0L V6)', sub_pt:'Melhores: 2003–2009 (motor 4.0L V6)',
-    buyMiles_en:'80k–160k miles', buyMiles_pt:'128k–257k km',
-    best_en:['2003–2009','2010–2015'], best_pt:['2003–2009','2010–2015'],
-    avoid_en:['First 1996 year','2003 first of gen'], avoid_pt:['Primeiro ano 1996','Primeiro ano de geração: 2003'],
-    watch_en:['Check frame for rust — critical if car came from out of state (fine if Phoenix car)','Rear differential fluid — often neglected, ask when last serviced','Test 4WD — it should engage and disengage cleanly','Listen for timing chain rattle on cold start','High mileage is ok here — these reach 300k+ routinely'],
-    watch_pt:['Verificar ferrugem no chassi — crítico se o carro veio de outro estado (sem problema se for de Phoenix)','Fluido do diferencial traseiro — frequentemente negligenciado, perguntar quando foi trocado pela última vez','Testar o 4x4 — deve engatar e desengatar sem dificuldade','Ouvir barulho de corrente no start a frio','Alta quilometragem é ok aqui — esses carros chegam a 480k km com regularidade'],
-  },
-  {
-    name:'Toyota RAV4', type:'suv',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/2002-2005_Toyota_RAV4_%28ACA21R%29_cruiser_wagon_%282010-11-13%29.jpg/1280px-2002-2005_Toyota_RAV4_%28ACA21R%29_cruiser_wagon_%282010-11-13%29.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/2016_Toyota_RAV4_%28ASA44R%29_GXL_SUV_%282017-01-17%29_01.jpg/1280px-2016_Toyota_RAV4_%28ASA44R%29_GXL_SUV_%282017-01-17%29_01.jpg',
-    mpg:26, maint:429,
-    sub_en:'Best: 2001–2005 / 2014–2018', sub_pt:'Melhores: 2001–2005 / 2014–2018',
-    buyMiles_en:'60k–130k miles', buyMiles_pt:'96k–209k km',
-    best_en:['2001–2005','2014–2018'], best_pt:['2001–2005','2014–2018'],
-    avoid_en:['2006 (new gen first year)','2019+ (complex)'], avoid_pt:['2006 (primeiro ano da geração)','2019+ (muito complexo)'],
-    watch_en:['Check wheel arch rust on older models','Test 4WD engagement carefully','Timing belt on 2nd gen: confirm replacement history','AC compressor is a weak point in AZ heat — test hard','Older RAV4s are very simple inside — less tech = less to break'],
-    watch_pt:['Verificar ferrugem nos para-lamas dos modelos mais antigos','Testar o acionamento do 4x4 com cuidado','Correia dentada na 2ª geração: confirmar histórico de troca','Compressor do AC é ponto fraco no calor do Arizona — testar bastante','RAV4s mais antigos são muito simples por dentro — menos tecnologia = menos para quebrar'],
-  },
-  {
-    name:'Honda CR-V', type:'suv',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Honda_CR-V_%28third_generation%29%2C_front_left%2C_07-19-2009.jpg/1280px-Honda_CR-V_%28third_generation%29%2C_front_left%2C_07-19-2009.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/2002-2004_Honda_CR-V_%28MY02%29_%282011-09-30%29.jpg/1280px-2002-2004_Honda_CR-V_%28MY02%29_%282011-09-30%29.jpg',
-    mpg:27, maint:407,
-    sub_en:'Best: 2002–2006 / 2015–2018', sub_pt:'Melhores: 2002–2006 / 2015–2018',
-    buyMiles_en:'60k–130k miles', buyMiles_pt:'96k–209k km',
-    best_en:['2002–2006','2015–2018'], best_pt:['2002–2006','2015–2018'],
-    avoid_en:['2007 (new gen first year)','2017–2019 (turbo oil dilution)'], avoid_pt:['2007 (primeiro ano da geração)','2017–2019 (diluição de óleo no turbo)'],
-    watch_en:['Oil dilution on 2017–2019 turbos — gasoline mixes into oil; avoid entirely','Check timing chain rattle on cold start','Rust on spare tire carrier underneath — common but cosmetic','Test AC compressor hard in Phoenix heat','Test AWD engagement if all-wheel model'],
-    watch_pt:['Diluição de óleo nos turbos 2017–2019 — gasolina se mistura ao óleo; evitar completamente','Verificar barulho de corrente no start a frio','Ferrugem no suporte do pneu sobressalente embaixo — comum mas cosmético','Testar o compressor do AC no calor de Phoenix','Testar o acionamento do AWD nos modelos com tração integral'],
-  },
-  {
-    name:'Lexus RX300 / RX330', type:'luxury',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Lexus_RX_300_--_03-22-2012.jpg/1280px-Lexus_RX_300_--_03-22-2012.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/2004-2006_Lexus_RX_330_%28MCU38R%29_wagon_%282012-07-13%29.jpg/1280px-2004-2006_Lexus_RX_330_%28MCU38R%29_wagon_%282012-07-13%29.jpg',
-    mpg:21, maint:551,
-    sub_en:'Best: 2001–2006 (same engine as Camry!)', sub_pt:'Melhores: 2001–2006 (mesmo motor do Camry!)',
-    buyMiles_en:'80k–150k miles', buyMiles_pt:'128k–241k km',
-    best_en:['2001–2003','2004–2006'], best_pt:['2001–2003','2004–2006'],
-    avoid_en:['1999 first model year'], avoid_pt:['1999 primeiro ano'],
-    watch_en:['Uses same Camry/RAV4 engine — parts are cheap despite luxury badge','Check for VVT-i oil sludge on early models: needs regular oil changes','Transmission fluid often neglected on luxury cars — ask for service records','Dashboard rattle common at high miles — cosmetic only','AC recharge can be pricey — test thoroughly in AZ heat'],
-    watch_pt:['Usa o mesmo motor do Camry/RAV4 — peças são baratas apesar do badge de luxo','Verificar acúmulo de borra no VVT-i nos modelos mais antigos: precisa de trocas regulares de óleo','Fluido da transmissão frequentemente negligenciado em carros de luxo — pedir registros de manutenção','Barulho no painel é comum com alta quilometragem — apenas cosmético','Recarga do AC pode ser cara — testar bem no calor do Arizona'],
-  },
-  {
-    name:'Toyota Sienna', type:'minivan',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/2004-2005_Toyota_Sienna_XLE%2C_front_10.14.12.jpg/1280px-2004-2005_Toyota_Sienna_XLE%2C_front_10.14.12.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/2007_Toyota_Sienna_LE%2C_front_8.16.12.jpg/1280px-2007_Toyota_Sienna_LE%2C_front_8.16.12.jpg',
-    mpg:21, maint:432,
-    sub_en:'Best: 2004–2010', sub_pt:'Melhores: 2004–2010',
-    buyMiles_en:'80k–150k miles', buyMiles_pt:'128k–241k km',
-    best_en:['2004–2010'], best_pt:['2004–2010'],
-    avoid_en:['1998–2000 (early V6 issues)'], avoid_pt:['1998–2000 (problemas no V6 inicial)'],
-    watch_en:['Check sliding door operation — common failure point on older models','Timing belt on older V6: confirm replacement history','Oil sludge on pre-2002 V6: insist on service records','Power door motors fail with age — test both doors repeatedly','Only risky if from out of state (rust); Phoenix cars are fine'],
-    watch_pt:['Verificar funcionamento das portas deslizantes — ponto de falha comum nos modelos antigos','Correia dentada no V6 mais antigo: confirmar histórico de troca','Borra de óleo no V6 pré-2002: exigir registros de manutenção','Motores das portas elétricas falham com o tempo — testar ambas as portas várias vezes','Risco apenas se o carro veio de outro estado (ferrugem); carros de Phoenix são ok'],
-  },
-  {
-    name:'Honda Odyssey', type:'minivan',
-    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/2008-2010_Honda_Odyssey_%28RL3%29_EX-L_van_%282011-11-18%29.jpg/1280px-2008-2010_Honda_Odyssey_%28RL3%29_EX-L_van_%282011-11-18%29.jpg',
-    imgFallback:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/2005_Honda_Odyssey_EX-L.jpg/1280px-2005_Honda_Odyssey_EX-L.jpg',
-    mpg:20, maint:547,
-    sub_en:'Best: 2005–2010', sub_pt:'Melhores: 2005–2010',
-    buyMiles_en:'80k–145k miles', buyMiles_pt:'128k–233k km',
-    best_en:['2005–2010'], best_pt:['2005–2010'],
-    avoid_en:['1999–2001','2002–2004 (transmission)'], avoid_pt:['1999–2001','2002–2004 (transmissão)'],
-    watch_en:['Transmission failure on 2002–2004 is legendary — avoid or budget $2k+','Test sliding door latches multiple times — common breakage','Check undercarriage rust if from out of state','Power tailgate struts: test if it stays up on its own','After 2005 it\'s essentially a Civic engine in a van — very solid'],
-    watch_pt:['Falha na transmissão nos 2002–2004 é famosa — evitar ou reservar $2k+ para reparo','Testar as travas das portas deslizantes várias vezes — quebram com frequência','Verificar ferrugem embaixo se o carro veio de outro estado','Pistões da tampa traseira elétrica: testar se fica aberta sozinha','Após 2005 é essencialmente o motor do Civic numa van — muito confiável'],
-  }
+function sedan(c1,c2){return`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg${c1.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><ellipse cx="200" cy="178" rx="155" ry="9" fill="#000" opacity=".35"/><path d="M42 138 Q42 110 60 108 L100 76 Q130 52 200 50 Q270 52 300 76 L340 108 Q358 110 358 138 L358 158 Q358 165 350 165 L50 165 Q42 165 42 158 Z" fill="url(#sg${c1.slice(1)})"/><path d="M115 107 Q138 68 200 64 Q262 68 285 107 Z" fill="#a8d8f0" opacity=".65"/><path d="M110 107 L128 80 L172 78 L172 107 Z" fill="#a8d8f0" opacity=".75"/><path d="M178 78 L222 78 L222 107 L178 107 Z" fill="#a8d8f0" opacity=".75"/><path d="M228 78 L272 80 L290 107 L228 107 Z" fill="#a8d8f0" opacity=".75"/><line x1="174" y1="78" x2="174" y2="107" stroke="${c2}" stroke-width="3"/><line x1="226" y1="78" x2="226" y2="107" stroke="${c2}" stroke-width="3"/><path d="M130 165 L130 115 L200 115 L200 165" stroke="${c2}" stroke-width="1.5" fill="none" opacity=".35"/><path d="M200 115 L270 115 L270 165" stroke="${c2}" stroke-width="1.5" fill="none" opacity=".35"/><rect x="152" y="133" width="18" height="4" rx="2" fill="${c2}" opacity=".6"/><rect x="230" y="133" width="18" height="4" rx="2" fill="${c2}" opacity=".6"/><path d="M44 118 Q42 112 50 110 L72 108 L80 118 Z" fill="#fff9e6" opacity=".9"/><ellipse cx="58" cy="114" rx="8" ry="5" fill="#fffbe8" opacity=".6"/><path d="M320 118 L328 108 L350 110 Q358 112 356 118 Z" fill="#ff4444" opacity=".85"/><rect x="135" y="158" width="130" height="8" rx="2" fill="${c2}" opacity=".4"/><circle cx="107" cy="162" r="27" fill="#1a1a1a" stroke="#333" stroke-width="2"/><circle cx="107" cy="162" r="19" fill="#222" stroke="#555" stroke-width="1.5"/><circle cx="107" cy="162" r="9" fill="#333" stroke="#666" stroke-width="1"/><circle cx="107" cy="162" r="4" fill="#888"/><line x1="107" y1="143" x2="107" y2="155" stroke="#666" stroke-width="2"/><line x1="107" y1="169" x2="107" y2="181" stroke="#666" stroke-width="2"/><line x1="88" y1="162" x2="100" y2="162" stroke="#666" stroke-width="2"/><line x1="114" y1="162" x2="126" y2="162" stroke="#666" stroke-width="2"/><line x1="93" y1="148" x2="101" y2="156" stroke="#666" stroke-width="1.5"/><line x1="113" y1="168" x2="121" y2="176" stroke="#666" stroke-width="1.5"/><line x1="121" y1="148" x2="113" y2="156" stroke="#666" stroke-width="1.5"/><line x1="101" y1="168" x2="93" y2="176" stroke="#666" stroke-width="1.5"/><circle cx="293" cy="162" r="27" fill="#1a1a1a" stroke="#333" stroke-width="2"/><circle cx="293" cy="162" r="19" fill="#222" stroke="#555" stroke-width="1.5"/><circle cx="293" cy="162" r="9" fill="#333" stroke="#666" stroke-width="1"/><circle cx="293" cy="162" r="4" fill="#888"/><line x1="293" y1="143" x2="293" y2="155" stroke="#666" stroke-width="2"/><line x1="293" y1="169" x2="293" y2="181" stroke="#666" stroke-width="2"/><line x1="274" y1="162" x2="286" y2="162" stroke="#666" stroke-width="2"/><line x1="300" y1="162" x2="312" y2="162" stroke="#666" stroke-width="2"/><line x1="279" y1="148" x2="287" y2="156" stroke="#666" stroke-width="1.5"/><line x1="299" y1="168" x2="307" y2="176" stroke="#666" stroke-width="1.5"/><line x1="307" y1="148" x2="299" y2="156" stroke="#666" stroke-width="1.5"/><line x1="287" y1="168" x2="279" y2="176" stroke="#666" stroke-width="1.5"/></svg>`}
+function suv(c1,c2){return`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ug${c1.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><ellipse cx="200" cy="178" rx="160" ry="10" fill="#000" opacity=".3"/><path d="M35 150 L35 90 Q35 78 48 76 L80 60 Q110 44 200 42 Q290 44 320 60 L352 76 Q365 78 365 90 L365 150 Q365 160 355 160 L45 160 Q35 160 35 150 Z" fill="url(#ug${c1.slice(1)})"/><rect x="100" y="42" width="200" height="4" rx="2" fill="${c2}" opacity=".45"/><rect x="120" y="38" width="4" height="9" rx="1" fill="${c2}" opacity=".4"/><rect x="160" y="38" width="4" height="9" rx="1" fill="${c2}" opacity=".4"/><rect x="200" y="38" width="4" height="9" rx="1" fill="${c2}" opacity=".4"/><rect x="240" y="38" width="4" height="9" rx="1" fill="${c2}" opacity=".4"/><rect x="280" y="38" width="4" height="9" rx="1" fill="${c2}" opacity=".4"/><path d="M88 76 Q100 50 200 46 Q300 50 312 76 Z" fill="#a8d8f0" opacity=".65"/><path d="M88 76 L104 56 L148 52 L148 76 Z" fill="#a8d8f0" opacity=".8"/><path d="M154 52 L246 52 L246 76 L154 76 Z" fill="#a8d8f0" opacity=".8"/><path d="M252 52 L296 56 L312 76 L252 76 Z" fill="#a8d8f0" opacity=".8"/><line x1="150" y1="52" x2="150" y2="76" stroke="${c2}" stroke-width="3"/><line x1="250" y1="52" x2="250" y2="76" stroke="${c2}" stroke-width="3"/><rect x="36" y="90" width="35" height="22" rx="3" fill="#fff9e6" opacity=".9"/><rect x="36" y="88" width="35" height="3" rx="1.5" fill="#fff" opacity=".6"/><rect x="329" y="90" width="35" height="22" rx="3" fill="#ff3333" opacity=".85"/><rect x="38" y="114" width="32" height="24" rx="3" fill="${c2}" opacity=".45"/><line x1="38" y1="122" x2="70" y2="122" stroke="${c1}" stroke-width="1" opacity=".4"/><line x1="38" y1="130" x2="70" y2="130" stroke="${c1}" stroke-width="1" opacity=".4"/><line x1="52" y1="114" x2="52" y2="138" stroke="${c1}" stroke-width="1" opacity=".3"/><rect x="36" y="148" width="36" height="10" rx="2" fill="${c2}" opacity=".5"/><line x1="148" y1="160" x2="148" y2="90" stroke="${c2}" stroke-width="1.5" opacity=".35"/><line x1="252" y1="160" x2="252" y2="90" stroke="${c2}" stroke-width="1.5" opacity=".35"/><rect x="168" y="116" width="20" height="5" rx="2.5" fill="${c2}" opacity=".55"/><rect x="268" y="116" width="20" height="5" rx="2.5" fill="${c2}" opacity=".55"/><rect x="136" y="155" width="128" height="7" rx="2" fill="${c2}" opacity=".35"/><circle cx="105" cy="160" r="29" fill="#181818" stroke="#2a2a2a" stroke-width="2"/><circle cx="105" cy="160" r="21" fill="#1e1e1e" stroke="#444" stroke-width="1.5"/><circle cx="105" cy="160" r="11" fill="#2a2a2a" stroke="#555" stroke-width="1"/><circle cx="105" cy="160" r="5" fill="#777"/><line x1="105" y1="139" x2="105" y2="152" stroke="#555" stroke-width="2.5"/><line x1="105" y1="168" x2="105" y2="181" stroke="#555" stroke-width="2.5"/><line x1="84" y1="160" x2="97" y2="160" stroke="#555" stroke-width="2.5"/><line x1="113" y1="160" x2="126" y2="160" stroke="#555" stroke-width="2.5"/><line x1="90" y1="145" x2="98" y2="153" stroke="#555" stroke-width="2"/><line x1="112" y1="167" x2="120" y2="175" stroke="#555" stroke-width="2"/><line x1="120" y1="145" x2="112" y2="153" stroke="#555" stroke-width="2"/><line x1="98" y1="167" x2="90" y2="175" stroke="#555" stroke-width="2"/><circle cx="295" cy="160" r="29" fill="#181818" stroke="#2a2a2a" stroke-width="2"/><circle cx="295" cy="160" r="21" fill="#1e1e1e" stroke="#444" stroke-width="1.5"/><circle cx="295" cy="160" r="11" fill="#2a2a2a" stroke="#555" stroke-width="1"/><circle cx="295" cy="160" r="5" fill="#777"/><line x1="295" y1="139" x2="295" y2="152" stroke="#555" stroke-width="2.5"/><line x1="295" y1="168" x2="295" y2="181" stroke="#555" stroke-width="2.5"/><line x1="274" y1="160" x2="287" y2="160" stroke="#555" stroke-width="2.5"/><line x1="303" y1="160" x2="316" y2="160" stroke="#555" stroke-width="2.5"/><line x1="280" y1="145" x2="288" y2="153" stroke="#555" stroke-width="2"/><line x1="302" y1="167" x2="310" y2="175" stroke="#555" stroke-width="2"/><line x1="310" y1="145" x2="302" y2="153" stroke="#555" stroke-width="2"/><line x1="288" y1="167" x2="280" y2="175" stroke="#555" stroke-width="2"/></svg>`}
+function van(c1,c2){return`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vg${c1.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><ellipse cx="200" cy="178" rx="165" ry="9" fill="#000" opacity=".3"/><path d="M30 155 L30 75 Q30 62 45 58 L85 42 Q100 36 200 36 Q310 36 340 48 L368 62 Q375 68 375 80 L375 155 Q375 165 360 165 L45 165 Q30 165 30 155 Z" fill="url(#vg${c1.slice(1)})"/><path d="M30 75 Q30 62 45 58 L85 42 L85 75 Z" fill="${c1}" opacity=".7"/><path d="M88 42 L88 75 L32 75 Q35 58 50 50 Z" fill="#a8d8f0" opacity=".65"/><rect x="104" y="44" width="55" height="28" rx="3" fill="#a8d8f0" opacity=".7"/><rect x="165" y="44" width="55" height="28" rx="3" fill="#a8d8f0" opacity=".7"/><rect x="226" y="44" width="55" height="28" rx="3" fill="#a8d8f0" opacity=".7"/><rect x="104" y="78" width="55" height="22" rx="3" fill="#a8d8f0" opacity=".5"/><rect x="165" y="78" width="55" height="22" rx="3" fill="#a8d8f0" opacity=".5"/><rect x="226" y="78" width="55" height="22" rx="3" fill="#a8d8f0" opacity=".5"/><rect x="100" y="36" width="4" height="69" rx="1" fill="${c2}" opacity=".4"/><rect x="161" y="36" width="4" height="69" rx="1" fill="${c2}" opacity=".4"/><rect x="222" y="36" width="4" height="69" rx="1" fill="${c2}" opacity=".4"/><rect x="283" y="36" width="4" height="69" rx="1" fill="${c2}" opacity=".4"/><rect x="32" y="95" width="28" height="18" rx="3" fill="#fff9e6" opacity=".9"/><rect x="32" y="93" width="28" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="32" y="115" width="28" height="30" rx="3" fill="${c2}" opacity=".4"/><line x1="46" y1="115" x2="46" y2="145" stroke="${c1}" stroke-width="1" opacity=".3"/><line x1="32" y1="123" x2="60" y2="123" stroke="${c1}" stroke-width="1" opacity=".35"/><line x1="32" y1="131" x2="60" y2="131" stroke="${c1}" stroke-width="1" opacity=".35"/><rect x="340" y="90" width="32" height="30" rx="3" fill="#ff3333" opacity=".85"/><line x1="285" y1="165" x2="285" y2="105" stroke="${c2}" stroke-width="2" opacity=".3"/><rect x="316" y="120" width="20" height="5" rx="2.5" fill="${c2}" opacity=".5"/><circle cx="100" cy="162" r="28" fill="#181818" stroke="#2a2a2a" stroke-width="2"/><circle cx="100" cy="162" r="20" fill="#1e1e1e" stroke="#444" stroke-width="1.5"/><circle cx="100" cy="162" r="10" fill="#2a2a2a" stroke="#555" stroke-width="1"/><circle cx="100" cy="162" r="4" fill="#777"/><line x1="100" y1="142" x2="100" y2="154" stroke="#555" stroke-width="2.5"/><line x1="100" y1="170" x2="100" y2="182" stroke="#555" stroke-width="2.5"/><line x1="80" y1="162" x2="92" y2="162" stroke="#555" stroke-width="2.5"/><line x1="108" y1="162" x2="120" y2="162" stroke="#555" stroke-width="2.5"/><line x1="86" y1="148" x2="94" y2="156" stroke="#555" stroke-width="2"/><line x1="106" y1="168" x2="114" y2="176" stroke="#555" stroke-width="2"/><line x1="114" y1="148" x2="106" y2="156" stroke="#555" stroke-width="2"/><line x1="94" y1="168" x2="86" y2="176" stroke="#555" stroke-width="2"/><circle cx="300" cy="162" r="28" fill="#181818" stroke="#2a2a2a" stroke-width="2"/><circle cx="300" cy="162" r="20" fill="#1e1e1e" stroke="#444" stroke-width="1.5"/><circle cx="300" cy="162" r="10" fill="#2a2a2a" stroke="#555" stroke-width="1"/><circle cx="300" cy="162" r="4" fill="#777"/><line x1="300" y1="142" x2="300" y2="154" stroke="#555" stroke-width="2.5"/><line x1="300" y1="170" x2="300" y2="182" stroke="#555" stroke-width="2.5"/><line x1="280" y1="162" x2="292" y2="162" stroke="#555" stroke-width="2.5"/><line x1="308" y1="162" x2="320" y2="162" stroke="#555" stroke-width="2.5"/><line x1="286" y1="148" x2="294" y2="156" stroke="#555" stroke-width="2"/><line x1="306" y1="168" x2="314" y2="176" stroke="#555" stroke-width="2"/><line x1="314" y1="148" x2="306" y2="156" stroke="#555" stroke-width="2"/><line x1="294" y1="168" x2="286" y2="176" stroke="#555" stroke-width="2"/></svg>`}
+const shapes={sedan,suv,van};
+const bgs={sedan:'linear-gradient(135deg,#0a0f1f,#0d1428)',suv:'linear-gradient(135deg,#0a120a,#0d1a0d)',minivan:'linear-gradient(135deg,#0f0a1a,#150d24)',luxury:'linear-gradient(135deg,#1a1205,#100c03)',jeep:'linear-gradient(135deg,#0a150a,#0d1f0a)',classic:'linear-gradient(135deg,#1a0f00,#2a1800)'};
+const typeLbls={en:{sedan:'Sedan',suv:'SUV',minivan:'Minivan',luxury:'Luxury',jeep:'Jeep',classic:'Classic 🇧🇷'},pt:{sedan:'Sedã',suv:'SUV',minivan:'Minivan',luxury:'Luxo',jeep:'Jeep',classic:'Clássico 🇧🇷'}};
+const cars=[
+  {name:'Honda Civic',type:'sedan',shape:'sedan',c1:'#1a4a8a',c2:'#0d2d5e',mpg:34,maint:368,sub_en:'Best: 1996–2000 / 2012–2015',sub_pt:'Melhores: 1996–2000 / 2012–2015',buy_en:'50k–120k miles',buy_pt:'80k–193k km',best_en:['1996–2000','2012–2015','2020–2021'],best_pt:['1996–2000','2012–2015','2020–2021'],avoid_en:['2001–2003','2006–2009'],avoid_pt:['2001–2003','2006–2009'],watch_en:['Check timing belt history — replace if unknown (~$150 parts)','Verify Takata airbag recall done at nhtsa.gov','Test AC hard — compressor failure very common in AZ heat','Prefer manual on pre-2006 models (auto fails ~100k)','Engine block cracks on 2006–2008 1.8L — avoid unless confirmed fixed'],watch_pt:['Verificar histórico da correia dentada — substituir se desconhecido','Confirmar recall do airbag Takata em nhtsa.gov','Testar o ar-condicionado — falha do compressor é muito comum no AZ','Preferir câmbio manual nos modelos pré-2006 (automático falha perto de 160k km)','Rachaduras no bloco do motor nos 2006–2008 1.8L — evitar a menos que confirmado']},
+  {name:'Toyota Corolla',type:'sedan',shape:'sedan',c1:'#8a1a1a',c2:'#5e0d0d',mpg:33,maint:362,sub_en:'Best: 2007–2008 / 2018–2022',sub_pt:'Melhores: 2007–2008 / 2018–2022',buy_en:'50k–130k miles',buy_pt:'80k–209k km',best_en:['2007–2008','2018–2022'],best_pt:['2007–2008','2018–2022'],avoid_en:['2002–2003','2009–2010','2014'],avoid_pt:['2002–2003','2009–2010','2014'],watch_en:['Dipstick check — milky oil means head gasket problem','Oil consumption on 1ZZ-FE (2003–2008): ask how often they top off','Dashboard cracking epidemic in AZ heat on 2009–2013 — press on it','Takata airbag recall: confirm done if pre-2014','Brake shimmy at highway speeds is common'],watch_pt:['Verificar vareta de óleo — óleo leitoso = problema na junta do cabeçote','Consumo de óleo no motor 1ZZ-FE (2003–2008): perguntar com que frequência completam','Rachaduras no painel são epidêmicas no calor do Arizona nos 2009–2013','Recall airbag Takata: confirmar se feito nos modelos pré-2014','Vibração nos freios em alta velocidade é reclamação frequente']},
+  {name:'Toyota Camry',type:'sedan',shape:'sedan',c1:'#1a6b3a',c2:'#0d4024',mpg:30,maint:388,sub_en:'Best: 1997–2001 / 2012–2017',sub_pt:'Melhores: 1997–2001 / 2012–2017',buy_en:'60k–130k miles',buy_pt:'96k–209k km',best_en:['1997–2001','2012–2015','2017–2021'],best_pt:['1997–2001','2012–2015','2017–2021'],avoid_en:['2002–2003','2007–2009'],avoid_pt:['2002–2003','2007–2009'],watch_en:['Stick to 4-cylinder — V6 burns oil and harder to DIY','Press dashboard — melting epidemic in Phoenix heat on 2007–2011','Listen for transmission hesitation or clunking','Takata airbag recall: check VIN at nhtsa.gov if pre-2016','Oil consumption on V6: ask owner directly'],watch_pt:['Optar pelo 4 cilindros — o V6 consome muito óleo','Pressionar o painel — derretimento é epidêmico no calor de Phoenix nos 2007–2011','Ouvir hesitação ou barulho na transmissão','Recall airbag Takata: verificar VIN se pré-2016','Consumo de óleo no V6: perguntar diretamente ao proprietário']},
+  {name:'Toyota 4Runner',type:'suv',shape:'suv',c1:'#5a3a1a',c2:'#3a2510',mpg:17,maint:514,sub_en:'Best: 2003–2009 (4.0L V6 — legendary)',sub_pt:'Melhores: 2003–2009 (motor 4.0L V6 — lendário)',buy_en:'80k–160k miles',buy_pt:'128k–257k km',best_en:['2003–2009','2010–2015'],best_pt:['2003–2009','2010–2015'],avoid_en:['First year 1996','2003 opener'],avoid_pt:['Primeiro ano 1996','Primeiro ano de geração 2003'],watch_en:['Frame rust — critical if from out of state; Phoenix cars are clean','Rear differential fluid often neglected — ask when last serviced','Test 4WD engagement and disengagement','Listen for timing chain rattle on cold start','High mileage ok — these routinely hit 300k+'],watch_pt:['Ferrugem no chassi — crítico se veio de outro estado; carros de Phoenix são limpos','Fluido do diferencial traseiro frequentemente negligenciado','Testar o 4x4 — deve engatar e desengatar sem dificuldade','Ouvir barulho de corrente no start a frio','Alta quilometragem é ok — esses chegam a 480k km com regularidade']},
+  {name:'Toyota RAV4',type:'suv',shape:'suv',c1:'#2a5a2a',c2:'#1a3a1a',mpg:26,maint:429,sub_en:'Best: 2001–2005 / 2014–2018',sub_pt:'Melhores: 2001–2005 / 2014–2018',buy_en:'60k–130k miles',buy_pt:'96k–209k km',best_en:['2001–2005','2014–2018'],best_pt:['2001–2005','2014–2018'],avoid_en:['2006 (new gen)','2019+ (complex)'],avoid_pt:['2006 (nova geração)','2019+ (complexo)'],watch_en:['Wheel arch rust on older models','Test 4WD engagement carefully','Timing belt on 2nd gen: confirm replacement','Test AC compressor hard in AZ heat','Older RAV4s are beautifully simple — less tech = less to break'],watch_pt:['Ferrugem nos para-lamas dos modelos mais antigos','Testar acionamento do 4x4 com cuidado','Correia dentada na 2ª geração: confirmar histórico de troca','Testar compressor do AC no calor do Arizona','RAV4s mais antigos são simples — menos tecnologia = menos para quebrar']},
+  {name:'Honda CR-V',type:'suv',shape:'suv',c1:'#1a3a6a',c2:'#0d2040',mpg:27,maint:407,sub_en:'Best: 2002–2006 / 2015–2018',sub_pt:'Melhores: 2002–2006 / 2015–2018',buy_en:'60k–130k miles',buy_pt:'96k–209k km',best_en:['2002–2006','2015–2018'],best_pt:['2002–2006','2015–2018'],avoid_en:['2007 (new gen)','2017–2019 turbos'],avoid_pt:['2007 (nova geração)','2017–2019 turbos'],watch_en:['2017–2019 turbos: gasoline mixes into oil — avoid entirely','Timing chain rattle on cold start','Spare tire carrier rust underneath — common but cosmetic','Test AC compressor in AZ heat','Check AWD engagement if applicable'],watch_pt:['2017–2019 turbos: gasolina se mistura ao óleo — evitar completamente','Barulho de corrente no start a frio','Ferrugem no suporte do pneu sobressalente — comum mas cosmético','Testar AC no calor do Arizona','Verificar acionamento do AWD se aplicável']},
+  {name:'Lexus RX300 / RX330',type:'luxury',shape:'suv',c1:'#4a3a1a',c2:'#2e240f',mpg:21,maint:551,sub_en:'Best: 2001–2006 (Camry engine, luxury badge)',sub_pt:'Melhores: 2001–2006 (motor do Camry, badge de luxo)',buy_en:'80k–150k miles',buy_pt:'128k–241k km',best_en:['2001–2003','2004–2006'],best_pt:['2001–2003','2004–2006'],avoid_en:['1999 first year'],avoid_pt:['1999 primeiro ano'],watch_en:['Same Camry/RAV4 engine — parts cheap despite luxury badge','VVT-i oil sludge on early models: must have regular oil change history','Transmission fluid often neglected — insist on service records','Dashboard rattle at high miles — cosmetic only','AC recharge can be pricey — test in AZ heat'],watch_pt:['Mesmo motor do Camry/RAV4 — peças baratas apesar do badge de luxo','Borra de óleo VVT-i nos modelos antigos: exigir registros de troca de óleo','Fluido da transmissão frequentemente negligenciado — exigir registros','Barulho no painel em alta quilometragem — apenas cosmético','Recarga do AC pode ser cara — testar bem no calor do Arizona']},
+  {name:'Toyota Sienna',type:'minivan',shape:'van',c1:'#3a1a5a',c2:'#231038',mpg:21,maint:432,sub_en:'Best: 2004–2010',sub_pt:'Melhores: 2004–2010',buy_en:'80k–150k miles',buy_pt:'128k–241k km',best_en:['2004–2010'],best_pt:['2004–2010'],avoid_en:['1998–2000 (early V6)'],avoid_pt:['1998–2000 (V6 inicial)'],watch_en:['Sliding door operation — common failure point on older models','Timing belt on older V6: confirm replacement history','Oil sludge on pre-2002 V6: insist on service records','Power door motors fail with age — test both doors repeatedly','Phoenix cars = no rust advantage'],watch_pt:['Operação das portas deslizantes — ponto de falha comum nos modelos antigos','Correia dentada no V6 mais antigo: confirmar histórico de troca','Borra de óleo no V6 pré-2002: exigir registros de manutenção','Motores das portas elétricas falham com o tempo — testar ambas várias vezes','Carros de Phoenix = sem ferrugem, grande vantagem']},
+  {name:'Honda Odyssey',type:'minivan',shape:'van',c1:'#1a5a4a',c2:'#0f362c',mpg:20,maint:547,sub_en:'Best: 2005–2010',sub_pt:'Melhores: 2005–2010',buy_en:'80k–145k miles',buy_pt:'128k–233k km',best_en:['2005–2010'],best_pt:['2005–2010'],avoid_en:['1999–2001','2002–2004 (transmission)'],avoid_pt:['1999–2001','2002–2004 (transmissão)'],watch_en:['Transmission failure on 2002–2004 is legendary — avoid or budget $2k+','Sliding door latch breaks commonly — test many times','Power tailgate struts: test if it stays open','After 2005 essentially a Civic engine in a van — very solid','Phoenix car = no rust issues underneath'],watch_pt:['Falha na transmissão nos 2002–2004 é famosa — evitar ou reservar $2k+','Trava das portas deslizantes quebra com frequência — testar várias vezes','Pistões da tampa traseira: testar se fica aberta sozinha','Após 2005 é essencialmente motor do Civic numa van — muito confiável','Carro de Phoenix = sem problemas de ferrugem embaixo']},
+  {name:'Chevrolet Opala',type:'classic',shape:'sedan',c1:'#8a6a1a',c2:'#5e450d',mpg:14,maint:900,sub_en:'🇧🇷 Brazilian legend (1969–1992) — for fun only!',sub_pt:'🇧🇷 Lenda brasileira (1969–1992) — só por diversão!',buy_en:'Collector piece — any mileage',buy_pt:'Peça de coleção — qualquer km',best_en:['1979–1987 (Diplomata)','1988–1992 (final gen)'],best_pt:['1979–1987 (Diplomata)','1988–1992 (última geração)'],avoid_en:['1969–1972 (early teething)','Any neglected example'],avoid_pt:['1969–1972 (primeiros anos)','Qualquer exemplar negligenciado'],watch_en:['⚠️ NOT an elite reliability car — listed for fun and nostalgia only','Parts are increasingly scarce outside Brazil — budget for custom fabrication','Engine (4.1L inline-6 or 2.5L 4-cyl) is robust IF maintained, fragile if not','Check for rust everywhere — floor, wheel arches, trunk, sills','Electrical system is old-school and quirky — bring a patient mechanic','Carb needs regular tuning — fuel injection was never fitted','Worth it? Absolutely — if you love it. Daily driver? Only if brave.'],watch_pt:['⚠️ NÃO é um carro de confiabilidade elite — listado por diversão e nostalgia','Peças cada vez mais difíceis de encontrar fora do Brasil — orçe para fabricação customizada','Motor (6 cilindros 4.1L ou 4 cilindros 2.5L) é robusto SE mantido, frágil se negligenciado','Verificar ferrugem em todo lugar — assoalho, para-lamas, porta-malas, soleiras','Sistema elétrico é antigo e temperamental — leve um mecânico paciente','Carburador precisa de ajuste regular — injeção eletrônica nunca foi adotada','Vale a pena? Com certeza — se você o ama. Carro do dia a dia? Só para os corajosos.']},
+  {name:'Jeep Cherokee (XJ)',type:'jeep',shape:'suv',c1:'#2a5c1a',c2:'#1a3a0f',mpg:16,maint:650,sub_en:'Best: 1991–2001 (XJ — cult classic)',sub_pt:'Melhores: 1991–2001 (XJ — clássico cult)',buy_en:'80k–150k miles',buy_pt:'128k–241k km',best_en:['1994–1996','1997–2001'],best_pt:['1994–1996','1997–2001'],avoid_en:['1984–1990 (early issues)','2002+ Grand Cherokee (different car)'],avoid_pt:['1984–1990 (problemas iniciais)','2002+ Grand Cherokee (carro diferente)'],watch_en:['Rusty frame is THE deal-killer — inspect underneath thoroughly; Phoenix cars are fine','4.0L inline-6 is the engine to have — nearly bulletproof, runs forever','Check for coolant leaks — head gaskets and cracked heads are common on high-mileage','Rear main seal oil leak is very common — smell under the car','Transfer case: test all 4WD modes (2H, 4H, 4L) carefully','Unibody construction means rust damage can be structural — critical if not from AZ','NOT as reliable as Toyota/Honda overall, but cheap to fix and parts everywhere'],watch_pt:['Ferrugem no chassi É o problema crítico — inspecionar embaixo com cuidado; carros de Phoenix são ok','Motor 4.0L 6 cilindros em linha é O motor para ter — quase indestrutível','Verificar vazamentos de líquido de arrefecimento — junta do cabeçote comum em alta quilometragem','Vazamento de óleo pelo retentor traseiro é muito comum — cheirar embaixo do carro','Transfer case: testar todos os modos 4x4 (2H, 4H, 4L) com cuidado','Carroceria monoque significa que ferrugem pode ser estrutural — crítico se não for de AZ','NÃO é tão confiável quanto Toyota/Honda no geral, mas barato de consertar e peças em todo lugar']}
 ];
-
-function gasCost(mpg){ return ((100/mpg)*GAS).toFixed(2); }
-function barPct(mpg){ return Math.min(100, Math.round((mpg/40)*100)); }
-function barColor(mpg){ return mpg>=30?'#4ade80':mpg>=22?'#fb923c':'#f87171'; }
-function costColor(cost){ return cost<=17?'green':cost<=23?'amber':'red'; }
-
-function buildCard(car, lang){
-  const cost = gasCost(car.mpg);
-  const cc = costColor(parseFloat(cost));
-  const sub = lang==='en' ? car.sub_en : car.sub_pt;
-  const buyMiles = lang==='en' ? car.buyMiles_en : car.buyMiles_pt;
-  const best = (lang==='en' ? car.best_en : car.best_pt).map(y=>`<span class="pill pill-best">${y}</span>`).join('');
-  const avoid = (lang==='en' ? car.avoid_en : car.avoid_pt).map(y=>`<span class="pill pill-avoid">${y}</span>`).join('');
-  const watch = (lang==='en' ? car.watch_en : car.watch_pt).map(w=>`<div class="watch-item">${w}</div>`).join('');
-  const t = i18n[lang];
-  const id = car.name.replace(/[^a-z]/gi,'_');
-  const typeLabel = {sedan:lang==='en'?'Sedan':lang==='pt'?'Sedã':'Sedan',suv:'SUV',truck:lang==='en'?'Truck':'Picape',minivan:'Minivan',luxury:lang==='en'?'Luxury':'Luxo'}[car.type] || car.type;
-  const mpgDisplay = lang==='pt' ? (car.mpg*0.4251).toFixed(1)+' km/l' : car.mpg+' mpg';
-  return `<div class="card" data-type="${car.type}" data-id="${id}">
-    <div class="car-img-wrap">
-      <img src="${car.img}" alt="${car.name}" loading="lazy" onerror="this.src='${car.imgFallback}'"/>
-      <span class="type-badge badge-${car.type}">${typeLabel}</span>
-      <span class="mpg-badge">${mpgDisplay}</span>
-    </div>
-    <div class="card-body">
-      <div class="car-name">${car.name}</div>
-      <div class="car-sub">${sub}</div>
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-lbl">${t.gasPer}</div>
-          <div class="metric-val ${cc}">$${cost}</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">${t.mpgLabel}</div>
-          <div class="metric-val">${mpgDisplay}</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">${t.maintLabel}</div>
-          <div class="metric-val">~$${car.maint}</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">${t.buyLabel}</div>
-          <div class="metric-val" style="font-size:.8rem">${buyMiles}</div>
-        </div>
-      </div>
-      <div class="fuel-bar">
-        <div class="fuel-bar-header"><span>${t.gasPer}</span><span>${mpgDisplay}</span></div>
-        <div class="fuel-track"><div class="fuel-fill" style="width:${barPct(car.mpg)}%;background:${barColor(car.mpg)}"></div></div>
-      </div>
-      <div class="year-section">
-        <div class="year-row"><span class="year-lbl">${t.bestLabel}</span><div class="pills">${best}</div></div>
-        <div class="year-row"><span class="year-lbl">${t.avoidLabel}</span><div class="pills">${avoid}</div></div>
-      </div>
-    </div>
-    <button class="watch-btn" onclick="toggleWatch('${id}',this)" aria-expanded="false">
-      <span>${t.watchBtn}</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-    <div class="watch-list" id="watch_${id}">${watch}</div>
-  </div>`;
+function gasCost(m){return((100/m)*GAS).toFixed(2)}
+function barPct(m){return Math.min(100,Math.round((m/40)*100))}
+function barColor(m){return m>=30?'#4ade80':m>=22?'#fb923c':'#f87171'}
+function costClass(c){return parseFloat(c)<=17?'green':parseFloat(c)<=23?'amber':'red'}
+function buildCard(car,lang){
+  const t=i18n[lang],cost=gasCost(car.mpg),cc=costClass(cost);
+  const mpgD=lang==='pt'?(car.mpg*0.4251).toFixed(1)+' km/l':car.mpg+' mpg';
+  const sub=lang==='en'?car.sub_en:car.sub_pt,buy=lang==='en'?car.buy_en:car.buy_pt;
+  const best=(lang==='en'?car.best_en:car.best_pt).map(y=>`<span class="pill pill-best">${y}</span>`).join('');
+  const avoid=(lang==='en'?car.avoid_en:car.avoid_pt).map(y=>`<span class="pill pill-avoid">${y}</span>`).join('');
+  const watch=(lang==='en'?car.watch_en:car.watch_pt).map(w=>`<div class="watch-item">${w}</div>`).join('');
+  const id=car.name.replace(/[^a-z]/gi,'X');
+  const tl=typeLbls[lang][car.type]||car.type;
+  const bg=bgs[car.type]||bgs.sedan;
+  const svg=shapes[car.shape](car.c1,car.c2);
+  return`<div class="card" data-type="${car.type}"><div class="car-visual" style="background:${bg}">${svg}<span class="type-badge badge-${car.type}">${tl}</span><span class="mpg-pill">${mpgD}</span></div><div class="card-body"><div class="car-name">${car.name}</div><div class="car-sub">${sub}</div><div class="metrics"><div class="metric"><div class="metric-lbl">${t.gasPer}</div><div class="metric-val ${cc}">$${cost}</div></div><div class="metric"><div class="metric-lbl">${t.mpgLbl}</div><div class="metric-val">${mpgD}</div></div><div class="metric"><div class="metric-lbl">${t.maintLbl}</div><div class="metric-val">~$${car.maint}</div></div><div class="metric"><div class="metric-lbl">${t.buyLbl}</div><div class="metric-val" style="font-size:.78rem">${buy}</div></div></div><div class="fuel-bar"><div class="fuel-hdr"><span>${t.gasPer}</span><span>${mpgD}</span></div><div class="fuel-track"><div class="fuel-fill" style="width:${barPct(car.mpg)}%;background:${barColor(car.mpg)}"></div></div></div><div class="years"><div class="yr"><span class="yr-lbl">${t.bestLbl}</span><div class="pills">${best}</div></div><div class="yr"><span class="yr-lbl">${t.avoidLbl}</span><div class="pills">${avoid}</div></div></div></div><button class="watch-btn" onclick="toggleWatch('${id}',this)"><span>${t.watchBtn}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="watch-list" id="w${id}">${watch}</div></div>`;
 }
-
 function renderAll(){
-  const grid = document.getElementById('cardGrid');
-  grid.innerHTML = cars.map(c=>buildCard(c,currentLang)).join('');
-  const type = document.querySelector('.filter-btn.active[data-type]')?.dataset.type || 'all';
-  applyFilter(type);
+  document.getElementById('cardGrid').innerHTML=cars.map(c=>buildCard(c,currentLang)).join('');
+  const a=document.querySelector('.filter-btn.active[data-type]');if(a)applyFilter(a.dataset.type);
 }
-
-function setLang(lang, btn){
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const t = i18n[lang];
-  document.getElementById('main-title').innerHTML = t.mainTitle;
-  document.getElementById('main-sub').textContent = t.mainSub;
-  document.getElementById('gas-pill-text').textContent = t.gasPill;
-  document.getElementById('stat1').textContent = t.stat1;
-  document.getElementById('stat2').textContent = t.stat2;
-  document.getElementById('stat3').textContent = t.stat3;
-  document.getElementById('stat4').textContent = t.stat4;
-  document.getElementById('f-all').textContent = t.fAll;
-  document.getElementById('f-sedan').textContent = t.fSedan;
-  document.getElementById('f-suv').textContent = t.fSuv;
-  document.getElementById('f-truck').textContent = t.fTruck;
-  document.getElementById('f-minivan').textContent = t.fMinivan;
-  document.getElementById('f-luxury').textContent = t.fLuxury;
-  document.getElementById('footer-text').innerHTML = t.footerText;
-  renderAll();
+function setLang(lang,btn){
+  currentLang=lang;document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const t=i18n[lang];
+  document.getElementById('main-title').innerHTML=t.mainTitle;document.getElementById('main-sub').textContent=t.mainSub;document.getElementById('gas-pill-text').textContent=t.gasPill;
+  document.getElementById('stat1').textContent=t.stat1;document.getElementById('stat2').textContent=t.stat2;document.getElementById('stat3').textContent=t.stat3;document.getElementById('stat4').textContent=t.stat4;
+  document.getElementById('f-all').textContent=t.fAll;document.getElementById('f-sedan').textContent=t.fSedan;document.getElementById('f-suv').textContent=t.fSuv;document.getElementById('f-minivan').textContent=t.fMinivan;document.getElementById('f-luxury').textContent=t.fLuxury;
+  document.getElementById('f-jeep').textContent=t.fJeep;document.getElementById('f-classic').textContent=t.fClassic;
+  document.getElementById('footer-text').textContent=t.footer;renderAll();
 }
-
-function toggleWatch(id, btn){
-  const el = document.getElementById('watch_'+id);
-  const open = el.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-}
-
-function applyFilter(type){
-  document.querySelectorAll('.card').forEach(c=>{
-    if(type==='all' || c.dataset.type===type) c.classList.remove('hidden');
-    else c.classList.add('hidden');
-  });
-}
-
-function filterCards(type, btn){
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  applyFilter(type);
-}
-
+function toggleWatch(id,btn){const el=document.getElementById('w'+id);const o=el.classList.toggle('open');btn.classList.toggle('open',o);}
+function applyFilter(type){document.querySelectorAll('.card').forEach(c=>{if(type==='all'||c.dataset.type===type)c.classList.remove('hidden');else c.classList.add('hidden');});}
+function filterCards(type,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilter(type);}
 renderAll();
 </script>
 </body>
